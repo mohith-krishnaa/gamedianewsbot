@@ -44,7 +44,10 @@ def load_posted():
 
 def save_posted(posted_set):
     with open(POSTED_FILE, "w", encoding="utf-8") as f:
-        json.dump(list(posted_set), f, ensure_ascii=False, indent=2)
+        # Sorted output keeps the file deterministic: serializing a set in
+        # arbitrary order rewrote the whole file (and its git history) on
+        # every run, even when only a few titles were added.
+        json.dump(sorted(posted_set), f, ensure_ascii=False, indent=2)
 
 
 bot = telegram.Bot(token=BOT_TOKEN)
